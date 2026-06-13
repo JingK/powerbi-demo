@@ -1,0 +1,78 @@
+{
+  "name": "Retention Insights",
+  "dataColors": [
+    "#2E5A88",
+    "#4A90D9",
+    "#2BB3A3",
+    "#7B61FF",
+    "#F2A65A",
+    "#E8705A",
+    "#5C6B7A",
+    "#9BC53D"
+  ],
+  "good": "#2BB3A3",
+  "neutral": "#F2A65A",
+  "bad": "#E8705A",
+  "background": "#F6F8FB",
+  "secondaryBackground": "#FFFFFF",
+  "foreground": "#1A1A2E",
+  "tableAccent": "#2E5A88",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#1A1A2E"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#1A1A2E"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 42,
+      "color": "#2E5A88"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#605E5C"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": [{ "solid": { "color": "#FFFFFF" } }],
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": [{ "solid": { "color": "#E6E8EC" } }],
+            "radius": 10
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "preset": "Bottom",
+            "color": [{ "solid": { "color": "#C9D2DE" } }]
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": [{ "solid": { "color": "#1A1A2E" } }],
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 13,
+            "alignment": "left"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -70,11 +70,42 @@ Publish a report or upload a dataset in the Power BI service, then re-run.
 | `Unauthorized (401)` | Token expired — run `az login` again |
 | `Forbidden (403)` | Your account/tenant blocks Power BI API access (often a work tenant — ask IT, or use a personal trial tenant) |
 
-## What to try next
+## Part 2 — explore a dataset and run DAX (`explore_more.py`)
 
-- **List datasets inside a workspace:** call
-  `GET {BASE_URL}/groups/{workspaceId}/datasets`.
-- **List reports:** `GET {BASE_URL}/reports`.
-- **Run a query / refresh a dataset:** see the
-  [Power BI REST API reference](https://learn.microsoft.com/rest/api/power-bi/).
+```bash
+python explore_more.py                 # guided tour of the RetentionModel dataset
+python explore_more.py "EVALUATE ROW(\"rate\", [F2F Retention Rate])"   # your own DAX
 ```
+
+The guided tour lists dataflows, the model's tables and measures, and computes
+live KPIs by running DAX queries through the `executeQueries` endpoint:
+
+```
+=== Retention KPIs (live numbers) ===
+  Eligible Students: 9080
+  Retained Students: 6400
+  F2F Retention Rate: 70.5%
+  Award Recipients: 263
+```
+
+> Tip: to discover a model's tables/measures, query `EVALUATE INFO.VIEW.TABLES()`
+> or `EVALUATE INFO.VIEW.MEASURES()` — they work even when `INFO.TABLES()` doesn't.
+
+## Restyling a report — `retention_theme.json`
+
+The REST API can't redesign a report's visuals, but a **theme** restyles colors,
+fonts, and card styling in one click. To apply `retention_theme.json`:
+
+1. Open the report in the **Power BI service** (or Power BI Desktop).
+2. **View → Themes → Browse for themes**.
+3. Select `retention_theme.json`.
+
+The report instantly adopts the new palette, fonts, and rounded card styling.
+Tweak the hex values in the file and re-import to iterate on the look.
+
+## What else to try
+
+- **List reports:** `GET {BASE_URL}/reports`.
+- **Refresh a dataset:** `POST {BASE_URL}/datasets/{id}/refreshes`.
+- Full reference: the
+  [Power BI REST API docs](https://learn.microsoft.com/rest/api/power-bi/).
